@@ -6,7 +6,11 @@ const titik = [...bidang.querySelectorAll('[data-aksi]')];
 const HP = matchMedia('(max-aspect-ratio: 4/5)');
 // Di layar tegak motornya ketutup Keti, jadi cuma Jalu dan Keti yang bisa dipencet.
 const sasaran = () => titik.map((t) => t.dataset.aksi).filter((n) => n !== 'motor' || !HP.matches);
-const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+// Banyak laptop Windows efek animasinya dimatiin, padahal animasi ini isi webnya. Jadi tetap muter, tapi ada tombol jeda.
+// Yang minta gerak dikurangi gak dikasih kejutan otomatis dan titiknya gak berdenyut.
+const kurangi = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let jeda = !!navigator.connection?.saveData;
+try { jeda = (localStorage.getItem('jeda') ?? String(jeda)) === 'true'; } catch {}
 const LANGKAH = .4; // Jalu satu putaran lari tiap 0,4 detik. Ganti video di kelipatan ini biar kakinya nyambung.
 
 // [detik, siapa, ucapan] dan [detik, bunyi]. Ucapan kosong berarti balonnya hilang.
@@ -29,14 +33,20 @@ function pasang() {
   omongan('', '');
   diam = bikin('diam');
   diam.loop = true;
-  if (!tenang) diam.play().catch(() => {});
+  if (!jeda) diam.play().catch(() => {});
 }
 function bikin(nama) {
   const v = document.createElement('video');
   v.muted = v.playsInline = true;
   v.preload = 'auto';
   v.setAttribute('aria-hidden', 'true');
-  v.src = `adegan/${nama}-${jenis}.mp4`;
+  const berkas = `adegan/${nama}-${jenis}.mp4`;
+  // Kalau videonya ditolak dibuka langsung, ambil isinya dulu lalu coba sekali lagi.
+  v.addEventListener('error', async () => {
+    try { v.src = URL.createObjectURL(await (await fetch(berkas)).blob()); } catch { return; }
+    if (v === diam && !jeda) v.play().catch(() => {});
+  }, { once: true });
+  v.src = berkas;
   titik[0].before(v);
   // Baru ditampilin kalau gambarnya udah beneran ada, jadi gak pernah kedip hitam.
   v.addEventListener('playing', () => v.classList.add('tampil'));
@@ -70,7 +80,7 @@ function pencet(nama) {
     omongan('', '');
     delete bidang.dataset.main;
     diam.currentTime = 0;
-    if (!tenang) diam.play().catch(() => {});
+    if (!jeda) diam.play().catch(() => {});
     v.classList.remove('tampil');
     // Label tantangannya pindah ke sasaran berikutnya.
     const urutan = sasaran();
@@ -88,15 +98,25 @@ pasang();
 HP.addEventListener('change', pasang);
 
 addEventListener('load', () => {
-  if (tenang) return;
+  if (jeda) return;
   sasaran().forEach(siapin);
   // Yang belum mencet apa-apa dikasih lihat dulu sekali.
-  setTimeout(() => { if (!main && !udah && scrollY < innerHeight / 2 && !document.hidden) pencet('jalu'); }, 3200);
+  setTimeout(() => { if (!kurangi && !jeda && !main && !udah && scrollY < innerHeight / 2 && !document.hidden) pencet('jalu'); }, 3200);
 });
 new IntersectionObserver(([e]) => {
-  if (main || tenang) return;
+  if (main || jeda) return;
   if (e.isIntersecting) diam.play().catch(() => {}); else diam.pause();
 }).observe(bidang);
+
+const tombolJeda = ambil('jeda');
+function tulisJeda() { tombolJeda.textContent = jeda ? 'Jalanin animasi' : 'Jeda animasi'; }
+tulisJeda();
+tombolJeda.addEventListener('click', () => {
+  jeda = !jeda;
+  tulisJeda();
+  try { localStorage.setItem('jeda', jeda); } catch {}
+  if (jeda) diam.pause(); else if (!main) diam.play().catch(() => {});
+});
 
 const speaker = ambil('suara');
 speaker.addEventListener('click', () => {
@@ -111,13 +131,13 @@ for (const el of document.querySelectorAll('.tamu')) {
   const gambar = el.querySelector('i'), balon = el.querySelector('.balon'), kata = el.dataset.kata.split('|');
   let n = 0, ke = 0, jam = 0, padam = 0;
   const lukis = () => { gambar.style.backgroundPosition = `${(n % 8) / 7 * 100}% ${Math.floor(n / 8) / 5 * 100}%`; };
-  const maju = () => { n++; if (n === 24 || n === 48) n = 0; lukis(); };
+  const maju = () => { if (jeda && n < 24) return; n++; if (n === 24 || n === 48) n = 0; lukis(); };
   const reaksi = (teks) => {
     balon.textContent = teks;
     balon.hidden = false;
     clearTimeout(padam);
     padam = setTimeout(() => { balon.hidden = true; }, 2600);
-    if (!tenang) { n = 24; lukis(); }
+    if (!jeda) { n = 24; lukis(); }
   };
   el.addEventListener('click', () => { window.suara.main(el.dataset.tokoh === 'keti' ? 'keti' : 'mental'); reaksi(kata[ke++ % kata.length]); });
   if (el.dataset.tokoh === 'keti') document.addEventListener('keti', (e) => reaksi(e.detail));
@@ -126,7 +146,7 @@ for (const el of document.querySelectorAll('.tamu')) {
     clearInterval(jam);
     if (!e.isIntersecting) return;
     gambar.classList.add('siap');
-    if (!tenang) jam = setInterval(maju, 1000 / 12);
+    jam = setInterval(maju, 1000 / 12);
     if (!kenalan) { kenalan = true; setTimeout(() => reaksi(kata[ke++ % kata.length]), 500); }
   }, { threshold: .3 }).observe(el);
 }
