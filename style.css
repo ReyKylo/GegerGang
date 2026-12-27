@@ -86,7 +86,7 @@ main { overflow-x: clip; }
 #ucapan.keti { left: 80%; top: 51%; }
 #ucapan.loncat { left: 47%; top: 14%; }
 #ucapan.duduk { left: 57%; top: 34%; }
-#ucapan.gantung { left: 44%; top: 17%; }
+#ucapan.gantung { left: 42%; top: 17%; }
 #ucapan.gantung::after, #ucapan.loncat::after { left: auto; right: -9px; bottom: 34%; translate: none; border-width: 3px 3px 0 0; }
 @keyframes loncat { from { scale: .8; } 60% { scale: 1.08; } }
 
@@ -254,6 +254,7 @@ form .tombol { margin-top: 18px; }
   .titik.jalu { left: 6%; top: 45%; width: 56%; height: 46%; }
   .titik.keti { left: 66%; top: 65%; width: 34%; height: 28%; }
   .titik.motor { display: none; }
+  #jeda { left: auto; right: 12px; bottom: 8px; font-size: 14px; padding: 4px 10px; }
   .titik span { font-size: 18px; }
   .titik.keti span { left: auto; right: 14%; translate: 0 30px; }
   .titik::before { top: 66%; }
