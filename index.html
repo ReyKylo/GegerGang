@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Geger Gang</title>
-<meta name="claude:search" content="Website Geger Gang: kejadian receh jadi video lucu. Pengunjung mengganti satu kata untuk mengubah nasib Jalu, menyalin satu prompt, memilih paket file skill dan grup Telegram, mengisi data, melihat QRIS atau transfer, lalu mengirim bukti ke bot. Kartun kampung 3D merah, biru, dan krem.">
+<meta name="claude:search" content="Website Geger Gang: kejadian receh jadi video lucu. Pengunjung mengganti satu kata untuk mengubah nasib Jalu, menyalin satu prompt, memilih paket file skill dan grup Telegram, mengisi data, melihat QRIS atau transfer, lalu mengirim bukti ke bot. Jalu dan Keti tampil dalam 3D dan bereaksi waktu dipencet. Kartun kampung merah, biru, dan krem.">
 <meta name="description" content="Kejadian receh jadi video lucu. File skill, kumpulan prompt, dan grup latihan di Telegram.">
 <meta name="theme-color" content="#D51C29">
 <link rel="icon" href="aset/ikon.svg">
@@ -29,7 +29,7 @@
 <section class="buka">
   <div class="kata">
     <h1>Kejadian receh jadi video lucu.</h1>
-    <p>Ganti kata biru. Lihat Jalu kena apa.</p>
+    <p>Ganti kata biru, atau pencet orangnya. Lihat Jalu kena apa.</p>
     <label class="kalimat"><span>Jalu lari ke</span>
       <select id="tempat">
         <option value="warung">warung</option>
@@ -43,6 +43,13 @@
     <img class="latar" id="gbr-latar" src="aset/latar-warung.webp" alt="">
     <img class="keti" id="gbr-keti" src="aset/keti-melangkah.webp" alt="">
     <img class="jalu" id="gbr-jalu" src="aset/jalu-lari.webp" alt="Jalu lari panik di depan warung, Keti si ayam jalan santai di sebelahnya">
+    <canvas id="kanvas" aria-hidden="true"></canvas>
+    <p class="ajakan">Pencet Jalu, Keti, atau jemurannya</p>
+    <div class="aksi">
+      <button type="button" data-aksi="jalu">Bikin Jalu kena sial</button>
+      <button type="button" data-aksi="keti">Ganggu Keti</button>
+      <button type="button" data-aksi="jemuran">Tarik jemuran</button>
+    </div>
     <p class="subtitle" id="subtitle" aria-live="polite">Utang kemarin ditagih!</p>
   </div>
 </section>
