@@ -14,11 +14,15 @@ Selama `api` kosong, web jalan dalam mode contoh dan gak ngirim data ke mana-man
 
 - `config.js`: id merek dan alamat bot. Jangan taruh token atau kunci rahasia di sini, karena semua orang bisa baca.
 - `toko.js`: alur beli. Sama buat semua merek B2C, jadi perbaikan di sini perlu disalin ke merek lain.
-- `adegan.js`: kalimat yang bisa diganti di pembuka, pembanding cerita, kejadian yang masuk ke prompt, dan mutusin pakai gambar diam atau 3D.
-- `tokoh3d.js`: bentuk Jalu, Keti, dan jemuran. `gerak3d.js`: gerak, ucapan, dan reaksi waktu dipencet, diseret, atau dilempar. Tokoh di bagian lain halaman pakai elemen `.tamu`, ucapannya di `data-kata`.
+- `adegan.js`: pembuka yang bisa dipencet (ucapan dan bunyinya diatur di `AKSI`), tokoh di bagian lain (`.tamu`, ucapannya di `data-kata`), pembanding cerita, dan kejadian yang masuk ke prompt.
+- `adegan/`: animasi pembuka yang udah dirender. `diam` muter terus, `jalu`, `keti`, dan `motor` diputar waktu dipencet. Akhiran `lp` buat layar lebar, `hp` buat layar tegak. Semua mulai dan selesai di pose yang sama, jadi sambungannya gak keliatan.
+- `aset/tamu-*.webp`: lembar 48 gambar, 8 kolom x 6 baris, 12 gambar per detik. 24 pertama santai, 24 kedua reaksi.
 - `suara.js`: efek suara, dibuat langsung di browser. Mati sampai orangnya nyalain.
-- `three-ringkas.js`: Three.js 0.186.1 yang isinya cuma bagian yang dipakai. Kalau butuh bagian lain, bikin ulang dengan esbuild: `--bundle --minify --format=iife --global-name=THREE`.
 - `index.html`, `style.css`, `aset/`: tampilan khusus Geger Gang.
+
+## Ganti animasinya
+
+Adegannya dibikin pakai mesin video (Remotion dan Three.js), kodenya disimpan terpisah di folder proyek `website/geger-gang-animasi`. Cara rendernya ada di README situ.
 
 ## Bikin merek berikutnya
 

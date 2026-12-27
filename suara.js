@@ -32,6 +32,9 @@ const BUNYI = {
   tarik: () => { nada(95, 260, .4, .2, 'sawtooth'); nada(260, 900, .2, .16, 'sine', .42); },
   keti: () => { nada(620, 420, .08, .16, 'square'); nada(560, 380, .08, .16, 'square', .14); nada(520, 980, .16, .16, 'square', .3); },
   matuk: () => { for (let i = 0; i < 3; i++) desis(.04, .9, 2200, .2 + i * .5); },
+  sandal: () => { desis(.07, .6, 700); desis(.05, .4, 900, .16); },
+  klakson: () => { nada(440, 435, .16, .12, 'square'); nada(554, 548, .16, .1, 'square'); nada(440, 435, .3, .12, 'square', .22); nada(554, 548, .3, .1, 'square', .22); },
+  gas: () => { nada(55, 130, .7, .3, 'sawtooth'); nada(130, 60, 1.5, .25, 'sawtooth', .7); },
   ambil: () => nada(420, 880, .12, .2),
 };
 window.suara = {
