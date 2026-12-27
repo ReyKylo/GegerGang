@@ -61,11 +61,15 @@ async function muatPaket() {
   }
   kabar.hidden = daftar.length > 0;
   kabar.textContent = 'Segera dibuka.';
+  // Janji "bayar sekali" cuma muncul kalau memang gak ada paket langganan.
+  $('sekali-bayar').hidden = !daftar.length || daftar.some((p) => p.jenis === 'langganan');
+  isi(document, 'mulai', daftar.length ? `Mulai ${rupiah(Math.min(...daftar.map((p) => p.harga)))}.` : '');
   $('daftar-paket').replaceChildren(...daftar.map((p) => {
     const kartu = $('kartu-paket').content.cloneNode(true);
     isi(kartu, 'nama', p.nama);
     isi(kartu, 'harga', rupiah(p.harga));
     isi(kartu, 'jenis', p.jenis === 'langganan' ? 'Per bulan' : 'Sekali bayar');
+    kartu.querySelector('[data-cap]').hidden = daftar.length < 2 || p.harga < Math.max(...daftar.map((d) => d.harga));
     kartu.querySelector('[data-isi]').replaceChildren(...p.isi.replace(/\.$/, '').split(/,\s*(?:dan\s+)?/).map((t) => {
       const li = document.createElement('li');
       li.textContent = t[0].toUpperCase() + t.slice(1);

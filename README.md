@@ -14,8 +14,9 @@ Selama `api` kosong, web jalan dalam mode contoh dan gak ngirim data ke mana-man
 
 - `config.js`: id merek dan alamat bot. Jangan taruh token atau kunci rahasia di sini, karena semua orang bisa baca.
 - `toko.js`: alur beli. Sama buat semua merek B2C, jadi perbaikan di sini perlu disalin ke merek lain.
-- `adegan.js`: ganti tempat di pembuka, dan mutusin pakai gambar diam atau 3D.
-- `tokoh3d.js`: bentuk Jalu, Keti, dan jemuran. `gerak3d.js`: gerak, ucapan, dan reaksi waktu dipencet.
+- `adegan.js`: kalimat yang bisa diganti di pembuka, pembanding cerita, kejadian yang masuk ke prompt, dan mutusin pakai gambar diam atau 3D.
+- `tokoh3d.js`: bentuk Jalu, Keti, dan jemuran. `gerak3d.js`: gerak, ucapan, dan reaksi waktu dipencet, diseret, atau dilempar. Tokoh di bagian lain halaman pakai elemen `.tamu`, ucapannya di `data-kata`.
+- `suara.js`: efek suara, dibuat langsung di browser. Mati sampai orangnya nyalain.
 - `three-ringkas.js`: Three.js 0.186.1 yang isinya cuma bagian yang dipakai. Kalau butuh bagian lain, bikin ulang dengan esbuild: `--bundle --minify --format=iife --global-name=THREE`.
 - `index.html`, `style.css`, `aset/`: tampilan khusus Geger Gang.
 

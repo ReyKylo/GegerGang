@@ -22,71 +22,106 @@
 
 <header class="kepala">
   <a href="#atas" aria-label="Geger Gang, ke atas"><img src="aset/mendatar.svg" width="1100" height="227" alt="Geger Gang"></a>
-  <nav aria-label="Bagian halaman"><a href="#coba">Coba gratis</a><a href="#paket">Paket</a><a href="#tanya">Tanya</a></nav>
+  <nav aria-label="Bagian halaman"><a href="#coba">Coba gratis</a><a href="#paket">Paket</a><a href="#tanya">Tanya</a><button type="button" id="suara" aria-pressed="false">Suara mati</button></nav>
 </header>
 
 <main id="atas">
-<section class="buka">
+<section class="buka" id="adegan">
+  <img class="latar" id="gbr-latar" src="aset/latar-warung.webp" alt="">
+  <img class="keti" id="gbr-keti" src="aset/keti-melangkah.webp" alt="">
+  <img class="jalu" id="gbr-jalu" src="aset/jalu-lari.webp" alt="Jalu, bocah bertopi merah kebalik, dan Keti si ayam putih bersyal biru">
+  <canvas id="kanvas" aria-hidden="true"></canvas>
+  <p id="ajakan" aria-hidden="true">Pencet gue. Atau lempar.</p>
   <div class="kata">
-    <h1>Kejadian receh jadi video lucu.</h1>
-    <p>Ganti kata biru, atau pencet orangnya. Lihat Jalu kena apa.</p>
-    <label class="kalimat"><span>Jalu lari ke</span>
-      <select id="tempat">
-        <option value="warung">warung</option>
-        <option value="lapangan">lapangan</option>
-        <option value="teras">teras</option>
-      </select>
-    </label>
+    <h1><span>Kejadian receh</span> <span>jadi video lucu.</span></h1>
+    <p class="kalimat">Jalu
+      <select id="ulah" aria-label="Jalu ngapain"><option value="lari">lari</option><option value="salto">salto</option><option value="kepeleset">kepeleset</option><option value="manyun">manyun</option></select>
+      di
+      <select id="tempat" aria-label="Di mana"><option value="warung">warung</option><option value="lapangan">lapangan</option><option value="teras">teras</option></select>
+      pas
+      <select id="waktu" aria-label="Kapan"><option value="siang">siang</option><option value="malam">malam</option></select>
+    </p>
     <a class="tombol krem" href="#paket">Lihat paketnya</a>
+    <p class="jual">Lo ngetik, AI yang garap. <span data-mulai></span></p>
   </div>
-  <div class="adegan" id="adegan" data-tempat="warung">
-    <img class="latar" id="gbr-latar" src="aset/latar-warung.webp" alt="">
-    <img class="keti" id="gbr-keti" src="aset/keti-melangkah.webp" alt="">
-    <img class="jalu" id="gbr-jalu" src="aset/jalu-lari.webp" alt="Jalu lari panik di depan warung, Keti si ayam jalan santai di sebelahnya">
-    <canvas id="kanvas" aria-hidden="true"></canvas>
-    <p class="ajakan">Pencet Jalu, Keti, atau jemurannya</p>
-    <div class="aksi">
-      <button type="button" data-aksi="jalu">Bikin Jalu kena sial</button>
-      <button type="button" data-aksi="keti">Ganggu Keti</button>
-      <button type="button" data-aksi="jemuran">Tarik jemuran</button>
-    </div>
-    <p class="subtitle" id="subtitle" aria-live="polite">Utang kemarin ditagih!</p>
+  <div class="aksi">
+    <button type="button" data-aksi="jalu">Bikin Jalu kena sial</button>
+    <button type="button" data-aksi="keti">Ganggu Keti</button>
+    <button type="button" data-aksi="jemuran">Tarik jemuran</button>
   </div>
+  <p class="subtitle" id="subtitle" aria-live="polite">Utang kemarin ditagih!</p>
 </section>
 
-<section class="komik">
-  <h2>Jalu bikin ulah. Keti cuma melirik.</h2>
-  <ol>
-    <li class="p1"><img src="aset/jalu-yakin.webp" alt="Jalu berdiri sok yakin di bawah tali jemuran" loading="lazy"><p class="subtitle">Gue cuma angkat jemuran.</p></li>
-    <li class="p2"><img src="aset/jalu-terpeleset.webp" alt="Jalu terpental ke udara" loading="lazy"><p class="subtitle">Lah. Kok gue yang kejemur?!</p></li>
-    <li class="p3"><img src="aset/keti-melirik.webp" alt="Keti melirik datar" loading="lazy"><p class="subtitle">...</p></li>
+<section class="komik" id="komik">
+  <h2>Minta lucu ke AI, dapetnya pesan moral.</h2>
+  <div class="pilih-resep" role="group" aria-label="Bandingin ceritanya">
+    <button type="button" data-resep="biasa" aria-pressed="false">Prompt biasa</button>
+    <button type="button" data-resep="geger" aria-pressed="true">Pakai resep Geger Gang</button>
+  </div>
+  <ol aria-live="polite">
+    <li class="p1"><img src="aset/jalu-yakin.webp" alt="" loading="lazy"><p class="subtitle">Gue cuma angkat jemuran.</p></li>
+    <li class="p2"><img src="aset/jalu-terpeleset.webp" alt="" loading="lazy"><p class="subtitle">Lah. Kok gue yang kejemur?!</p></li>
+    <li class="p3"><img src="aset/keti-melirik.webp" alt="" loading="lazy"><p class="subtitle">...</p></li>
   </ol>
+  <p class="alasan"><span id="alasan">Kena sial dulu, alasannya belakangan. Keti gak komentar.</span> <small>Contoh cerita buatan kami, bukan rekaman hasil AI.</small></p>
 </section>
 
 <section class="coba" id="coba">
   <div>
-    <h2>Mulai dari satu kalimat.</h2>
-    <p>Baru kepikiran satu adegan? Cukup. Salin yang ini, ganti kata birunya, terus tempel ke Claude, Gemini, atau ChatGPT.</p>
-    <ol class="langkah">
-      <li><b>Ganti satu kata.</b> Jemuran jadi galon, layangan, atau motor bapak.</li>
-      <li><b>Pakai file skill.</b> Isinya aturan gambar, gerak, dan jeda biar lucunya kena.</li>
-      <li><b>Kirim versi lo ke grup.</b> Keti jadi saksi.</li>
-    </ol>
+    <h2>Hari ini lo kena sial apa?</h2>
+    <p>Pencet satu, atau tulis kejadian lo sendiri. Promptnya langsung ikut ganti.</p>
+    <div class="kejadian" role="group" aria-label="Pilih kejadian">
+      <button type="button" data-keti="Galonnya menang." aria-pressed="true">galon jatoh dari motor</button>
+      <button type="button" data-keti="Kiri semua." aria-pressed="false">sandal ketuker di masjid</button>
+      <button type="button" data-keti="Bukan gue." aria-pressed="false">dikejar ayam tetangga</button>
+      <button type="button" data-keti="Masih ada busanya." aria-pressed="false">air mati pas lagi keramas</button>
+      <button type="button" data-keti="Pura-pura budek." aria-pressed="false">ditagih utang pas lagi jajan</button>
+      <button type="button" data-keti="Itu isinya nasi." aria-pressed="false">salah buka kaleng biskuit</button>
+    </div>
+    <label for="kejadian">Kejadian lo sendiri</label>
+    <input id="kejadian" maxlength="90" autocomplete="off" placeholder="contoh: helm gue dipakai kucing">
   </div>
   <div class="prompt">
-    <p id="prompt">Bikin naskah video lucu 20 detik, format tegak. Tokohnya Jalu, sok yakin tapi gampang panik, dan Keti, ayam yang cuma melirik. Mulai saat Jalu udah kelempar ke udara. Baru mundur: dia narik <mark>jemuran</mark> pakai tali biar cepat, tapi malah dia yang keangkat. Tutup dengan Keti diam, melirik, lalu sandal Jalu jatuh belakangan. Tulis per adegan: gambar, gerak, dan ucapan.</p>
-    <button type="button" class="tombol biru" data-salin="prompt">Salin prompt</button>
-    <img src="aset/keti-duduk.webp" alt="" loading="lazy">
+    <p id="prompt">Bikin naskah video lucu 20 detik, format tegak. Tokohnya Jalu, sok yakin tapi gampang panik, dan Keti, ayam yang cuma melirik. Kejadiannya: <mark id="isi-kejadian">galon jatoh dari motor</mark>. Tempatnya di <mark data-prompt="tempat">depan warung</mark>, <mark data-prompt="waktu">siang terik</mark>. Mulai saat Jalu <mark data-prompt="ulah">udah lari panik</mark>. Baru mundur, kasih lihat ide sok pintar yang bikin dia kena batunya. Tutup dengan Keti diam, melirik, lalu sandal Jalu jatuh belakangan. Tulis per adegan: gambar, gerak, dan ucapan.</p>
+    <button type="button" class="tombol biru" data-salin="prompt">Salin, gratis</button>
+    <p class="habis-salin">Tempel ke Claude, Gemini, atau ChatGPT. Ini baru naskahnya. Aturan gambar dan geraknya ada di file skill.</p>
+    <button type="button" class="tamu" data-tokoh="keti" data-arah="-.35" data-kata="Salin aja. Gratis.|Tok. Tok.|Keti: ...|Jalu aja bisa." aria-label="Colek Keti"><img src="aset/keti-duduk.webp" alt="" loading="lazy"><canvas></canvas><span class="balon" hidden></span></button>
+  </div>
+</section>
+
+<section class="cocok">
+  <h2>Ini buat lo, bukan?</h2>
+  <div>
+    <h3>Gas</h3>
+    <ul>
+      <li>Mau bikin video tanpa nongol di depan kamera.</li>
+      <li>Punya banyak cerita receh yang abis di tongkrongan.</li>
+      <li>Udah pakai Claude, Gemini, atau ChatGPT.</li>
+      <li>Rela nyoba, komplain, terus nyoba lagi.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Jangan dulu</h3>
+    <ul>
+      <li>Maunya sekali pencet langsung beres.</li>
+      <li>Nyari jaminan viral. Kami gak punya.</li>
+      <li>Ngira langganan AI udah termasuk. Itu bayar sendiri.</li>
+      <li>Gak pakai Telegram. File sama grupnya ada di sana.</li>
+    </ul>
   </div>
 </section>
 
 <section class="paket" id="paket">
-  <h2>Pilih bekal lo.</h2>
-  <p>Bayar sekali, filenya tetap punya lo.</p>
+  <div class="judul-paket">
+    <div><h2>Pilih bekal lo.</h2>
+    <p id="sekali-bayar" hidden>Bayar sekali. Gak ada tagihan bulanan dari kami.</p></div>
+    <button type="button" class="tamu" data-tokoh="jalu" data-arah="-.2" data-kata="Yang ini, bro!|Lah. Gue lagi?!|Ampun, bang!|Sandal gue!|Gue cuma nunjuk." aria-label="Colek Jalu"><img src="aset/jalu-yakin.webp" alt="" loading="lazy"><canvas></canvas><span class="balon" hidden></span></button>
+  </div>
   <p id="kabar-paket" role="status" hidden></p>
   <div id="daftar-paket"></div>
   <template id="kartu-paket">
     <article>
+      <p class="cap" data-cap hidden>Paling lengkap</p>
       <h3 data-nama></h3>
       <p class="harga"><b data-harga></b> <span data-jenis></span></p>
       <ul data-isi></ul>
@@ -95,20 +130,31 @@
   </template>
 </section>
 
+<section class="abis">
+  <h2>Abis bayar, gue ngapain?</h2>
+  <ol>
+    <li><b>Kirim buktinya.</b> Lewat bot Telegram. Admin ngecek, lalu file sama link grup masuk di chat itu juga.</li>
+    <li><b>Pasang filenya.</b> Ada panduannya. Mentok? Tanya di grup.</li>
+    <li><b>Ketik kejadiannya.</b> Satu kalimat udah cukup buat mulai.</li>
+    <li><b>Komplain ke AI-nya.</b> "Jatohnya kurang sakit." Dia benerin, lo liat lagi.</li>
+  </ol>
+</section>
+
 <section class="tanya" id="tanya">
-  <h2>Sebelum lo bayar</h2>
+  <h2>Masih mikir? Wajar.</h2>
   <div>
     <details open><summary>Belum bisa animasi, bisa ikut?</summary><p>Bisa. Mulainya dari kalimat, bukan dari gambar. Filenya dibuka bareng panduan pasang, dan lo bisa nanya di grup.</p></details>
     <details><summary>Ada yang harus gue siapin sendiri?</summary><p>Akun Claude, Gemini, atau ChatGPT buat jalanin promptnya, dan Telegram buat ambil file serta masuk grup. Langganan AI gak termasuk di harga paket.</p></details>
-    <details><summary>Sesudah bayar, terus gimana?</summary><p>Kirim screenshot bukti bayar ke bot. Admin ngecek uangnya masuk, lalu bot ngirim file dan link grup di chat yang sama.</p></details>
+    <details><summary>Dijamin viral?</summary><p>Enggak. Yang lo beli itu cara bikin videonya. Rame atau sepinya gak bisa kami janjiin.</p></details>
+    <details><summary>Udah bayar, filenya belum dateng?</summary><p>Admin ngecek bukti bayar satu-satu. Kalau kelamaan atau filenya ilang, ketik /bantuan di bot, nanti admin yang jawab.</p></details>
     <details><summary>Masa grupnya abis, filenya ilang?</summary><p>Enggak. File yang udah lo ambil tetap punya lo. Yang berhenti cuma akses grupnya, dan bisa dilanjut lewat bot.</p></details>
   </div>
 </section>
 
 <section class="ajak">
-  <h2>Mau bikin konten kayak gini?</h2>
-  <a class="tombol krem" href="#paket">Pilih paket</a>
-  <img src="aset/jalu-menunjuk.webp" alt="Jalu nunjuk ke tombol pilih paket" loading="lazy">
+  <h2>Kejadian lo tadi, sayang kalau cuma diceritain.</h2>
+  <a class="tombol krem" href="#paket">Pilih bekal lo</a>
+  <button type="button" class="tamu" data-tokoh="jalu" data-arah="-.35" data-kata="Buruan, bro!|Lah. Kok gue?!|Iya, iya, gue lari!|Aduh!|Udah ah." aria-label="Colek Jalu"><img src="aset/jalu-menunjuk.webp" alt="" loading="lazy"><canvas></canvas><span class="balon" hidden></span></button>
 </section>
 </main>
 
@@ -175,6 +221,7 @@
 
 <script src="config.js"></script>
 <script src="toko.js"></script>
+<script src="suara.js"></script>
 <script src="adegan.js"></script>
 </body>
 </html>

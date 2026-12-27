@@ -233,7 +233,7 @@ window.bikinTokoh = (THREE) => {
     [[-.3, 0], [-.75, -.2], [-.62, -.58], [-.42, -.48], [-.42, -1.2], [.42, -1.2], [.42, -.48], [.62, -.58], [.75, -.2], [.3, 0], [0, -.14]].forEach(([x, y], i) => baju[i ? 'lineTo' : 'moveTo'](x, y));
     const handuk = new THREE.Shape();
     [[-.45, 0], [-.42, -1.25], [.42, -1.25], [.45, 0]].forEach(([x, y], i) => handuk[i ? 'lineTo' : 'moveTo'](x, y));
-    const kain = [[-3, handuk, 'kuning'], [-1.9, baju, 'putih'], [1.55, baju, 'biru'], [2.65, handuk, 'hijau'], [3.7, baju, 'merah']].map(([x, bentuk, warna]) => {
+    const kain = [[-9.2, baju, 'hijau'], [-7.6, handuk, 'merah'], [-6.2, baju, 'putih'], [-4.6, baju, 'biru'], [-3, handuk, 'kuning'], [-1.9, baju, 'putih'], [1.55, baju, 'biru'], [2.65, handuk, 'hijau'], [3.7, baju, 'merah'], [5, handuk, 'putih']].map(([x, bentuk, warna]) => {
       const g = sendi(akar, x);
       pasang(g, new THREE.ExtrudeGeometry(bentuk, { depth: .05, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2 }), warna, [0, .02, -.02]);
       for (const k of [-.27, .27]) pasang(g, new THREE.BoxGeometry(.09, .3, .14), 'kuning', [k, .06, 0]);
@@ -243,9 +243,9 @@ window.bikinTokoh = (THREE) => {
     function atur(tarik) {
       const y = (x) => -.32 * Math.cos(Math.min(1, Math.abs(x) / 6) * Math.PI / 2) - tarik * Math.max(0, 1 - Math.abs(x + .9) / 3.2) ** 1.6;
       const titik = [];
-      for (let x = -6; x <= 6.01; x += .5) titik.push(new THREE.Vector3(x, y(x), 0));
+      for (let x = -14; x <= 14.01; x += .5) titik.push(new THREE.Vector3(x, y(x), 0));
       tali.geometry.dispose();
-      tali.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(titik), 48, .045, 8);
+      tali.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(titik), 90, .045, 8);
       for (const g of kain) g.position.y = y(g.position.x);
       return y;
     }
