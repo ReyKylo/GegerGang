@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geger Gang</title>
+<meta name="claude:search" content="Website Geger Gang: kejadian receh jadi video lucu. Pengunjung mengganti satu kata untuk mengubah nasib Jalu, menyalin satu prompt, memilih paket file skill dan grup Telegram, mengisi data, melihat QRIS atau transfer, lalu mengirim bukti ke bot. Kartun kampung 3D merah, biru, dan krem.">
+<meta name="description" content="Kejadian receh jadi video lucu. File skill, kumpulan prompt, dan grup latihan di Telegram.">
+<meta name="theme-color" content="#D51C29">
+<link rel="icon" href="aset/ikon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="pita" data-hanya-contoh hidden>Pratinjau. Harga, QRIS, rekening, dan bot masih contoh.</p>
+
+<aside id="lanjut" hidden>
+  <p><b>Ada pesanan yang belum kelar.</b> <span id="teks-lanjut"></span></p>
+  <button type="button" id="lanjut-bayar">Lanjutin</button>
+  <button type="button" id="lupakan" class="polos">Udah, tutup</button>
+</aside>
+
+<header class="kepala">
+  <a href="#atas" aria-label="Geger Gang, ke atas"><img src="aset/mendatar.svg" width="1100" height="227" alt="Geger Gang"></a>
+  <nav aria-label="Bagian halaman"><a href="#coba">Coba gratis</a><a href="#paket">Paket</a><a href="#tanya">Tanya</a></nav>
+</header>
+
+<main id="atas">
+<section class="buka">
+  <div class="kata">
+    <h1>Kejadian receh jadi video lucu.</h1>
+    <p>Ganti kata biru. Lihat Jalu kena apa.</p>
+    <label class="kalimat"><span>Jalu lari ke</span>
+      <select id="tempat">
+        <option value="warung">warung</option>
+        <option value="lapangan">lapangan</option>
+        <option value="teras">teras</option>
+      </select>
+    </label>
+    <a class="tombol krem" href="#paket">Lihat paketnya</a>
+  </div>
+  <div class="adegan" id="adegan" data-tempat="warung">
+    <img class="latar" id="gbr-latar" src="aset/latar-warung.webp" alt="">
+    <img class="keti" id="gbr-keti" src="aset/keti-melangkah.webp" alt="">
+    <img class="jalu" id="gbr-jalu" src="aset/jalu-lari.webp" alt="Jalu lari panik di depan warung, Keti si ayam jalan santai di sebelahnya">
+    <p class="subtitle" id="subtitle" aria-live="polite">Utang kemarin ditagih!</p>
+  </div>
+</section>
+
+<section class="komik">
+  <h2>Jalu bikin ulah. Keti cuma melirik.</h2>
+  <ol>
+    <li class="p1"><img src="aset/jalu-yakin.webp" alt="Jalu berdiri sok yakin di bawah tali jemuran" loading="lazy"><p class="subtitle">Gue cuma angkat jemuran.</p></li>
+    <li class="p2"><img src="aset/jalu-terpeleset.webp" alt="Jalu terpental ke udara" loading="lazy"><p class="subtitle">Lah. Kok gue yang kejemur?!</p></li>
+    <li class="p3"><img src="aset/keti-melirik.webp" alt="Keti melirik datar" loading="lazy"><p class="subtitle">...</p></li>
+  </ol>
+</section>
+
+<section class="coba" id="coba">
+  <div>
+    <h2>Mulai dari satu kalimat.</h2>
+    <p>Baru kepikiran satu adegan? Cukup. Salin yang ini, ganti kata birunya, terus tempel ke Claude, Gemini, atau ChatGPT.</p>
+    <ol class="langkah">
+      <li><b>Ganti satu kata.</b> Jemuran jadi galon, layangan, atau motor bapak.</li>
+      <li><b>Pakai file skill.</b> Isinya aturan gambar, gerak, dan jeda biar lucunya kena.</li>
+      <li><b>Kirim versi lo ke grup.</b> Keti jadi saksi.</li>
+    </ol>
+  </div>
+  <div class="prompt">
+    <p id="prompt">Bikin naskah video lucu 20 detik, format tegak. Tokohnya Jalu, sok yakin tapi gampang panik, dan Keti, ayam yang cuma melirik. Mulai saat Jalu udah kelempar ke udara. Baru mundur: dia narik <mark>jemuran</mark> pakai tali biar cepat, tapi malah dia yang keangkat. Tutup dengan Keti diam, melirik, lalu sandal Jalu jatuh belakangan. Tulis per adegan: gambar, gerak, dan ucapan.</p>
+    <button type="button" class="tombol biru" data-salin="prompt">Salin prompt</button>
+    <img src="aset/keti-duduk.webp" alt="" loading="lazy">
+  </div>
+</section>
+
+<section class="paket" id="paket">
+  <h2>Pilih bekal lo.</h2>
+  <p>Bayar sekali, filenya tetap punya lo.</p>
+  <p id="kabar-paket" role="status" hidden></p>
+  <div id="daftar-paket"></div>
+  <template id="kartu-paket">
+    <article>
+      <h3 data-nama></h3>
+      <p class="harga"><b data-harga></b> <span data-jenis></span></p>
+      <ul data-isi></ul>
+      <button type="button" class="tombol merah" data-pilih>Ambil</button>
+    </article>
+  </template>
+</section>
+
+<section class="tanya" id="tanya">
+  <h2>Sebelum lo bayar</h2>
+  <div>
+    <details open><summary>Belum bisa animasi, bisa ikut?</summary><p>Bisa. Mulainya dari kalimat, bukan dari gambar. Filenya dibuka bareng panduan pasang, dan lo bisa nanya di grup.</p></details>
+    <details><summary>Ada yang harus gue siapin sendiri?</summary><p>Akun Claude, Gemini, atau ChatGPT buat jalanin promptnya, dan Telegram buat ambil file serta masuk grup. Langganan AI gak termasuk di harga paket.</p></details>
+    <details><summary>Sesudah bayar, terus gimana?</summary><p>Kirim screenshot bukti bayar ke bot. Admin ngecek uangnya masuk, lalu bot ngirim file dan link grup di chat yang sama.</p></details>
+    <details><summary>Masa grupnya abis, filenya ilang?</summary><p>Enggak. File yang udah lo ambil tetap punya lo. Yang berhenti cuma akses grupnya, dan bisa dilanjut lewat bot.</p></details>
+  </div>
+</section>
+
+<section class="ajak">
+  <h2>Mau bikin konten kayak gini?</h2>
+  <a class="tombol krem" href="#paket">Pilih paket</a>
+  <img src="aset/jalu-menunjuk.webp" alt="Jalu nunjuk ke tombol pilih paket" loading="lazy">
+</section>
+</main>
+
+<footer><p>Produk PT Pranata Computing</p><p>Ada kendala sama pesanan? Ketik /bantuan di bot Telegram.</p></footer>
+
+<dialog id="pesan" aria-labelledby="judul-data">
+  <button type="button" id="tutup" aria-label="Tutup">×</button>
+
+  <div id="layar-data">
+    <h2 id="judul-data">Data lo dulu.</h2>
+    <p class="ringkas"><b data-paket></b> <span data-nominal></span> <button type="button" id="ganti-paket" class="polos">Ganti</button></p>
+    <form id="form-pesan" novalidate>
+      <label for="nama">Nama</label>
+      <input id="nama" name="nama" autocomplete="name" maxlength="100" aria-describedby="salah-nama">
+      <small id="salah-nama" class="salah"></small>
+
+      <label for="nomor">Nomor WhatsApp</label>
+      <input id="nomor" name="nomor" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" aria-describedby="salah-nomor">
+      <small id="salah-nomor" class="salah"></small>
+
+      <label for="telegram">ID Telegram <span>kalau belum punya username, kosongin aja</span></label>
+      <input id="telegram" name="telegram" placeholder="@username" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="33" aria-describedby="salah-telegram">
+      <small id="salah-telegram" class="salah"></small>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="salah-email">
+      <small id="salah-email" class="salah"></small>
+
+      <fieldset>
+        <legend>Bayar pakai</legend>
+        <label><input type="radio" name="metode" value="qris" checked> <span>QRIS</span></label>
+        <label><input type="radio" name="metode" value="transfer"> <span>Transfer bank</span></label>
+      </fieldset>
+
+      <p class="janji">Data ini cuma dipakai buat ngontak lo soal pesanan ini.</p>
+      <p class="catatan" data-hanya-contoh hidden>Ini pratinjau, jadi isian lo gak dikirim ke mana-mana.</p>
+      <button type="submit" class="tombol merah">Lanjut bayar</button>
+      <p id="salah-kirim" class="salah" role="alert"></p>
+    </form>
+  </div>
+
+  <div id="layar-bayar" hidden>
+    <h2>Bayar, terus kirim buktinya.</h2>
+    <p class="ringkas"><b data-paket></b> <span id="nomor-pesanan"></span></p>
+    <p class="total"><b data-nominal></b> <button type="button" id="salin-nominal" class="polos">Salin nominal</button></p>
+
+    <div id="bayar-qris">
+      <img id="gambar-qris" alt="Kode QRIS Geger Gang" hidden>
+      <div id="qris-contoh"><img src="aset/keti-melirik.webp" alt=""><b>QRIS contoh</b><span>Belum bisa dipakai bayar</span></div>
+      <a id="simpan-qris" download="qris-geger-gang" target="_blank" rel="noopener" hidden>Simpan QRIS, buka dari galeri di aplikasi bank</a>
+    </div>
+    <p id="cara-bayar" hidden></p>
+
+    <p>Bayar pas sesuai nominal, lalu screenshot. Bot udah tau nama dan paket lo, jadi tinggal kirim gambarnya.</p>
+    <a id="buka-bot" class="tombol biru" target="_blank" rel="noopener">Udah bayar, kirim bukti</a>
+    <button type="button" id="buka-bot-contoh" class="tombol biru" hidden>Udah bayar, kirim bukti</button>
+
+    <div id="isi-bot-contoh" hidden>
+      <p class="catatan">Nanti tombol ini ngebuka Telegram. Pencet Start, dan bot nyapa kayak gini:</p>
+      <p class="chat">Halo <span data-nama-pembeli>lo</span>! Pesanan lu: <span data-paket></span><br>Total: <span data-nominal></span><br><br>Udah bayar? Kirim screenshot buktinya ke chat ini. Ada kendala? Ketik /bantuan.</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="toko.js"></script>
+<script src="adegan.js"></script>
+</body>
+</html>
